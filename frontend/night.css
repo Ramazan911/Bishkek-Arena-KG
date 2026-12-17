@@ -1,0 +1,147 @@
+.night {
+  color-scheme: dark;
+  background: #101115;
+  --gray: #25272f;
+  --red: #dd0029;
+}
+.night body { color: #f7f8fc }
+.night dialog input { background: #20222a }
+.night .search svg, .night input::placeholder, .night small, .night time { color: #b8becd }
+.night dialog { background: #191b22 }
+.night #close, .night .pitch { background: #34363e }
+.night footer { border-color: #34343a }
+.night button:not(.red,.on):enabled:hover, .night footer a:hover { color: #ff6985 }
+.night .pitch button:not(.on):hover { color: #ae0022 }
+@media(max-width:760px){
+  header { gap:7px }
+  .logo svg { display:none }
+  #theme svg { width:19px }
+}
+@media(max-width:400px){
+  .logo { font-size:14px }
+  #account { padding:9px 6px }
+}
+
+:root { --pill-border: #000 }
+.night { --pill-border: #45464a }
+.search, nav button {
+  background: transparent;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--pill-border);
+}
+.search input:focus { outline: none }
+.night .search:hover { box-shadow: inset 0 0 0 1px #898b92 }
+nav { --pill-border: #b8bac1; --selected-bg: #17181d; --selected-text: #fff }
+.night nav { --pill-border: #98999f; --selected-bg: #fff; --selected-text: #17181d }
+nav button:not(.on):enabled:hover { color: inherit }
+.night nav button:not(.on):enabled:hover { color: #fff }
+nav button.on {
+  background: var(--selected-bg);
+  color: var(--selected-text) !important;
+  font-weight: 700;
+  box-shadow: none;
+}
+.search:focus-within, .night .search:focus-within { box-shadow: inset 0 0 0 2px var(--pill-border) }
+.night .search:focus-within { --pill-border: #b8becd }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  --bar: #fff;
+  --line: #e6e6ea;
+  background: var(--bar);
+  box-shadow: 0 1px var(--line), 0 0 0 100vmax var(--bar);
+  clip-path: inset(0 -100vmax -1px);
+  margin-bottom: 18px;
+  padding: 13px 0;
+  gap: clamp(14px, 1.6vw, 26px);
+  flex-wrap: nowrap;
+}
+.night header { --bar: #19191d; --line: #2a2a30 }
+header .logo { font-size: clamp(17px, 1.45vw, 22px); gap: 8px; margin: 0 }
+header .logo svg { width: 54px }
+header .search { order: 0; flex: 1; min-width: 0; margin: 0 1vw; border-radius: 15px }
+.night header .search { background: #0e0f11 }
+header .search input { height: 42px; font-size: 15px }
+header button { font-size: 16px; font-weight: 600; gap: 8px; min-height: 42px }
+header svg:not(.logo svg) { width: 22px; flex: none; stroke-width: 1.7 }
+#orders { padding: 0 15px; border-radius: 14px; background: #17171b; color: white }
+.night #orders { background: white; color: #131318 }
+#orders:hover, .night #orders:hover { color: #df1839 }
+@media(max-width:950px){
+  header { flex-wrap: wrap; gap: 10px 16px; padding: 10px 0; margin-bottom: 14px }
+  header .logo { margin-right: auto }
+  header .search { order: 5; flex-basis: 100%; margin: 0 }
+  #orders { min-width: 40px; padding: 0 10px }
+}
+@media(max-width:560px){
+  header { column-gap: 10px }
+  header .logo { font-size: 15px }
+  header button { font-size: 14px; min-height: 38px; gap: 4px }
+  #account { padding: 0 }
+  #orders { min-width: 34px; padding: 0 6px; border-radius: 11px }
+  header svg:not(.logo svg) { width: 19px }
+  header .search input { font-size: 14px }
+}
+@media(max-width:380px){ #language svg { display:none } header { column-gap: 7px } }
+
+header .logo {
+  width: clamp(148px, 14vw, 180px);
+  aspect-ratio: 3.55;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.logo img { width: 100%; display: block; position: relative; top: -4% }
+@media(max-width:560px){header .logo{width:min(37vw,150px)}}
+@media(max-width:350px){header .logo{width:33vw}}
+header .logo { position:relative; }
+header .logo img { position:absolute; left:0; top:46%; transform:translateY(-50%); }
+header .logo-detail { visibility:hidden }
+.night header .logo { background:transparent; border-radius:0 }
+.night header .logo img:first-child { filter:url(#night-ink) }
+.night header .logo-detail {
+  visibility:visible; filter:url(#white-ink);
+  clip-path:polygon(5.1% 50%,6% 44%,8% 44%,9.5% 48%,9.5% 54%,8.5% 57%,6% 57%,5.1% 54%,5.1% 50%,
+    10% 41%,11% 36%,18% 28%,20% 28%,21% 32%,21% 37%,76% 37%,76% 40%,93% 40%,93% 83%,76% 83%,76% 37%,21% 37%,20% 39%,11% 49%,10% 46%,10% 41%);
+}
+
+
+#languages {
+  position:fixed; inset:auto; margin:0; width:186px; padding:6px;
+  background:white; color:#17181d; border:1px solid #dddfe3;
+  border-radius:18px; box-shadow:0 8px 28px #0002;
+}
+.night #languages { background:#101010; color:#fff; border-color:#313131 }
+#languages button {
+  width:100%; justify-content:flex-start; padding:10px; gap:11px;
+  border-radius:13px; font-size:17px; color:inherit;
+}
+#languages button:hover, #languages button[aria-pressed=true] { background:#eeeef1 }
+.night #languages button:hover, .night #languages button[aria-pressed=true] { background:#272727 }
+.flag { width:30px; height:30px; border-radius:50%; display:grid; place-items:center }
+.russian { background:linear-gradient(white 33%,#0648ba 33% 67%,#d71127 67%); box-shadow:inset 0 0 0 1px #0001 }
+.kyrgyz { background:#df0029; color:#ffda26 }
+.kyrgyz:before { content:"☀"; font:20px "Segoe UI Symbol" }
+.british {
+ background:linear-gradient(90deg,transparent 40%,#d81030 40% 60%,transparent 60%),
+ linear-gradient(transparent 40%,#d81030 40% 60%,transparent 60%),
+ linear-gradient(90deg,transparent 34%,white 34% 66%,transparent 66%),
+ linear-gradient(transparent 34%,white 34% 66%,transparent 66%),
+ linear-gradient(34deg,transparent 42%,white 42% 47%,#d81030 47% 53%,white 53% 58%,transparent 58%),
+ linear-gradient(-34deg,#133680 42%,white 42% 47%,#d81030 47% 53%,white 53% 58%,#133680 58%);
+}
+#cart,#theme{position:relative;min-width:24px}
+#cart svg,#theme svg{width:23px;stroke-linecap:round;stroke-linejoin:round}
+#cart span{position:absolute;top:0;right:-9px;border-radius:20px;background:#d60024;color:white;font:700 11px/17px Arial;min-width:17px;padding:0 3px}
+.cart-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cart-line button{font-size:23px;padding:6px 10px}
+@media(max-width:480px){
+ header{column-gap:7px}
+ header .logo{width:31vw}
+ #account{padding:0;font-size:13px}
+ #language svg{display:none}
+ #cart svg,#theme svg{width:21px}
+}
+@media(max-width:360px){header{column-gap:5px}header .logo{width:28vw}#orders{min-width:28px;padding:0 4px}}

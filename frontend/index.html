@@ -1,0 +1,57 @@
+<!doctype html>
+{% load static %}
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArenaGo KG — Афиша</title>
+<link rel="stylesheet" href="{% static 'arena.css' %}">
+<script defer src="{% static 'arena.js' %}"></script>
+<link rel="stylesheet" href="{% static 'night.css' %}"><script defer src="{% static 'night.js' %}"></script><script defer src="{% static 'snow.js' %}"></script></head>
+<body>
+<svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
+  <filter id="night-ink" color-interpolation-filters="sRGB">
+    <feColorMatrix values="0 0 0 0 1
+                           -1 0 0 0 1
+                           -1 0 0 0 1
+                           0 -1 0 0 1"/>
+  </filter>
+  <filter id="white-ink" color-interpolation-filters="sRGB">
+    <feColorMatrix values="0 0 0 0 1
+                           0 0 0 0 1
+                           0 0 0 0 1
+                           0 1 0 0 0"/>
+  </filter>
+</svg>
+<header>
+<a href="{% url 'home' %}" class="logo">
+<img src="{% static 'arenago.png' %}" alt="ArenaGo KG"><img class="logo-detail" src="{% static 'arenago.png' %}" alt=""></a>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg><input type="search" id="query"></label>
+<button id="orders"><svg viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4Z M15 5v3m0 2v4m0 2v3"/></svg><span></span></button>
+<button id="language"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span></span></button>
+<button id="cart" onclick="basket()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1.25"/><circle cx="18" cy="20" r="1.25"/></svg><span hidden></span></button><button id="account"></button>
+</header>
+<div id="languages" popover>
+  <button lang="ky"><span class="flag kyrgyz" aria-hidden="true"></span>Кыргызча</button>
+  <button lang="ru"><span class="flag russian" aria-hidden="true"></span>Русский</button>
+  <button lang="en"><span class="flag british" aria-hidden="true"></span>English</button>
+</div>
+<main>
+<section class="banner"><div id="slide"></div><div id="dots"></div><button class="arrow" id="prev" onclick="step(-1)">‹</button><button class="arrow" id="next" onclick="step(1)">›</button></section>
+<div class="heading"><h2></h2><label class="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v5m8-5v5"/></svg><span></span><input type="date" id="date"></label></div>
+<nav></nav>
+<section id="grid" aria-live="polite"></section>
+</main>
+<footer></footer>
+<dialog aria-labelledby="title"><button id="close">×</button><div id="panel"></div></dialog>
+</body></html>
+
+
+
+
+
+
+
+
+
+
