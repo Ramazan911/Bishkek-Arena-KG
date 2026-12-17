@@ -5,27 +5,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ArenaGo KG — Афиша</title>
-<link rel="stylesheet" href="{% static 'arena.css' %}">
+<link rel="stylesheet" href="{% static 'arena.css' %}?v=gutters-65">
 <script defer src="{% static 'arena.js' %}"></script>
-<link rel="stylesheet" href="{% static 'night.css' %}"><script defer src="{% static 'night.js' %}"></script><script defer src="{% static 'snow.js' %}"></script></head>
+<link rel="stylesheet" href="{% static 'night.css' %}?v=compact-1"><script defer src="{% static 'night.js' %}"></script><script defer src="{% static 'snow.js' %}"></script><link rel="stylesheet" href="{% static 'pages.css' %}?v=event-compact"><script defer src="{% static 'qrcode.js' %}"></script></head>
 <body>
-<svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
-  <filter id="night-ink" color-interpolation-filters="sRGB">
-    <feColorMatrix values="0 0 0 0 1
-                           -1 0 0 0 1
-                           -1 0 0 0 1
-                           0 -1 0 0 1"/>
-  </filter>
-  <filter id="white-ink" color-interpolation-filters="sRGB">
-    <feColorMatrix values="0 0 0 0 1
-                           0 0 0 0 1
-                           0 0 0 0 1
-                           0 1 0 0 0"/>
-  </filter>
-</svg>
+
 <header>
 <a href="{% url 'home' %}" class="logo">
-<img src="{% static 'arenago.png' %}" alt="ArenaGo KG"><img class="logo-detail" src="{% static 'arenago.png' %}" alt=""></a>
+<svg class="wordmark" viewBox="40 20 2080 650" role="img" aria-label="ArenaGo KG" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="warm"><stop stop-color="#ffbb21"/><stop offset="1" stop-color="#ff9b00" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hat" x2=".3" y2="1"><stop stop-color="#ff1829"/><stop offset=".65" stop-color="#cf0012"/><stop offset="1" stop-color="#850010"/></linearGradient>
+    <linearGradient id="fur" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#dcdde4"/></linearGradient>
+    <g id="bulb"><circle r="43" fill="url(#warm)"/><circle r="12" fill="#fff5bd" stroke="#ffbf27" stroke-width="5"/></g>
+    <path id="flake" stroke="#64cbf6" stroke-width="9" fill="none" d="M0-37V37M-32-18 32 18M-32 18 32-18"/>
+  </defs>
+  <path d="M266 364 379 236 430 265 575 137 732 274 788 241 953 374 792 292 785 331 587 186 463 331 513 238 398 331 386 302Z"/>
+  <path fill-rule="evenodd" d="M69 641 266 364H335L443 580H374L299 432 190 576Z
+    M422 365H586L621 400V467L590 499H564L630 562V636L481 490V580H468L422 489ZM481 414V457H553L563 447V424L553 414Z
+    M642 365H830L807 417H701V444H804L755 495H701V524H830L781 580H642Z
+    M840 580V354L980 468V365H1038V589L897 472V580Z
+    M1048 580V542L1135 365H1179L1281 580H1223L1156 447 1075 580Z
+    M1739 367H1794V451L1862 367H1924L1840 470 1922 580H1850L1794 503V580H1739Z
+    M1911 411 1954 369H2096L2055 420H1974L1964 430V520L1972 528H2030L2037 521V494H2002V448H2090V542L2053 580H1945L1911 541Z"/>
+  <path fill="#20d9ee" d="M296 347 389 273 420 285 398 331 386 302ZM463 331 569 230 587 186 605 243 573 301 557 277ZM767 301 788 270 889 336 792 292 785 331ZM207 574 276 499H333L347 526ZM735 580 776 524H830L781 580ZM1093 579 1151 511H1187L1199 534Z"/>
+  <path fill="#f40024" fill-rule="evenodd" d="M1269 409 1312 365H1465L1414 421H1336L1328 429V516L1335 523H1401L1407 517V494H1370V446H1464V538L1424 580H1310L1269 538Z
+    M1478 409 1520 365H1635L1678 408V538L1636 580H1520L1478 538ZM1537 428V516L1544 523H1612L1619 516V428L1612 421H1544Z"/>
+  <use href="#flake" x="408" y="171"/><use href="#flake" transform="translate(728 192) scale(.76)"/><use href="#flake" transform="translate(300 250) scale(.55)"/>
+  <circle cx="574" cy="96" r="66" fill="url(#warm)"/>
+  <path fill="#ffbd22" d="M574 43 585 85 626 97 585 106 574 143 563 106 522 97 563 85Z"/>
+  <path fill="none" stroke="#efad27" stroke-width="6" d="M788 241Q1180 408 1472 258"/>
+  <use href="#bulb" x="853" y="270"/><use href="#bulb" x="947" y="302"/><use href="#bulb" x="1045" y="324"/><use href="#bulb" x="1149" y="334"/><use href="#bulb" x="1244" y="332"/><use href="#bulb" x="1341" y="315"/><use href="#bulb" x="1434" y="282"/>
+  <path fill="url(#hat)" d="M1487 309Q1525 240 1618 224Q1666 214 1721 312L1697 337 1658 305 1669 381Z"/>
+  <g fill="url(#fur)" stroke="#babccc" stroke-width="3">
+    <circle cx="1711" cy="321" r="34"/>
+    <path d="M1459 364Q1450 305 1496 289Q1580 288 1661 351Q1694 373 1674 411Q1558 330 1459 364Z"/>
+  </g>
+</svg></a>
 <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg><input type="search" id="query"></label>
 <button id="orders"><svg viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4Z M15 5v3m0 2v4m0 2v3"/></svg><span></span></button>
 <button id="language"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span></span></button>
@@ -41,17 +57,7 @@
 <div class="heading"><h2></h2><label class="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v5m8-5v5"/></svg><span></span><input type="date" id="date"></label></div>
 <nav></nav>
 <section id="grid" aria-live="polite"></section>
-</main>
+</main><section id="event-page" hidden></section>
 <footer></footer>
 <dialog aria-labelledby="title"><button id="close">×</button><div id="panel"></div></dialog>
 </body></html>
-
-
-
-
-
-
-
-
-
-

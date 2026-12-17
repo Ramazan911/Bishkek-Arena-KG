@@ -54,7 +54,7 @@ header {
   box-shadow: 0 1px var(--line), 0 0 0 100vmax var(--bar);
   clip-path: inset(0 -100vmax -1px);
   margin-bottom: 18px;
-  padding: 13px 0;
+  padding: 8px 0;
   gap: clamp(14px, 1.6vw, 26px);
   flex-wrap: nowrap;
 }
@@ -88,25 +88,14 @@ header svg:not(.logo svg) { width: 22px; flex: none; stroke-width: 1.7 }
 
 header .logo {
   width: clamp(148px, 14vw, 180px);
-  aspect-ratio: 3.55;
-  background: white;
-  border-radius: 10px;
-  overflow: hidden;
+  aspect-ratio: 3.2;
+
+  color: #101116;
 }
-.logo img { width: 100%; display: block; position: relative; top: -4% }
+.night header .logo { color: white }
+header .logo svg.wordmark { display:block; width:100%; max-width:none; height:auto; fill:currentColor }
 @media(max-width:560px){header .logo{width:min(37vw,150px)}}
 @media(max-width:350px){header .logo{width:33vw}}
-header .logo { position:relative; }
-header .logo img { position:absolute; left:0; top:46%; transform:translateY(-50%); }
-header .logo-detail { visibility:hidden }
-.night header .logo { background:transparent; border-radius:0 }
-.night header .logo img:first-child { filter:url(#night-ink) }
-.night header .logo-detail {
-  visibility:visible; filter:url(#white-ink);
-  clip-path:polygon(5.1% 50%,6% 44%,8% 44%,9.5% 48%,9.5% 54%,8.5% 57%,6% 57%,5.1% 54%,5.1% 50%,
-    10% 41%,11% 36%,18% 28%,20% 28%,21% 32%,21% 37%,76% 37%,76% 40%,93% 40%,93% 83%,76% 83%,76% 37%,21% 37%,20% 39%,11% 49%,10% 46%,10% 41%);
-}
-
 
 #languages {
   position:fixed; inset:auto; margin:0; width:186px; padding:6px;

@@ -29,7 +29,7 @@
     const seconds = Math.min((now - last) / 1000, 0.08)
     last = now
     ctx.clearRect(0, 0, width, height)
-    ctx.fillStyle = document.documentElement.classList.contains('night') ? '#ffffff' : '#a6b6ca'
+    ctx.fillStyle = document.documentElement.classList.contains('night') ? '#ffffff' : '#87cefa'
     for (const flake of flakes) {
       flake.y += (35 + 15 * flake.depth) * seconds
       if (flake.y > height + 3) {

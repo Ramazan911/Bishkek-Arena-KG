@@ -1,7 +1,7 @@
 @import url('fonts/fonts.css');
 *{box-sizing:border-box}
 :root{--red:#d60024;--gray:#eef0f4}
-body{margin:auto;width:94%;max-width:1440px;font:16px 'Nunito Variable',sans-serif;color:#101116}
+body{margin:auto;width:87%;font:16px 'Nunito Variable',sans-serif;color:#101116}
 button,input{font:inherit;color:inherit;border:0;background:none;min-width:0}
 button,a,.calendar{cursor:pointer;font-weight:600}
 button,.calendar,.logo,.search,header,.heading,footer,nav,.row{display:flex;align-items:center;gap:10px}
@@ -66,6 +66,7 @@ header{flex-wrap:wrap}
 .logo{margin-right:auto}
 }
 @media(max-width:760px){
+body{width:calc(100% - 32px)}
 #grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}
 #orders span{display:none}
 .logo svg{width:44px}
