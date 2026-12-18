@@ -4,9 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+{{ catalog|json_script:"catalog" }}
 <title>ArenaGo KG — Афиша</title>
 <link rel="stylesheet" href="{% static 'arena.css' %}?v=gutters-65">
-<script defer src="{% static 'arena.js' %}"></script>
+<script defer src="{% static 'arena.js' %}?v=catalog1"></script>
 <link rel="stylesheet" href="{% static 'night.css' %}?v=compact-1"><script defer src="{% static 'night.js' %}"></script><script defer src="{% static 'snow.js' %}"></script><link rel="stylesheet" href="{% static 'pages.css' %}?v=event-compact"><script defer src="{% static 'qrcode.js' %}"></script></head>
 <body>
 

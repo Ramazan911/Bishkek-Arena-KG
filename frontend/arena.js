@@ -8,51 +8,26 @@ let profile = read('profile')
 let orders = read('orders') || []
 let category = 0, slide = 0, current, sector, selected
 const t = (ru,ky,en) => lang==='en'?en:lang==='ky'?ky:ru
-const categories = () => [t('Все','Баары',"All"),t('Футбол','Футбол','Football'),t('Концерты','Концерттер',"Concerts"),t('Фестивали','Фестивалдар',"Festivals"),t('Шоу','Шоу','Shows'),t('Театр','Театр','Theatre')]
-// Название RU, KG, категория, месяц-день, время, минимальная цена.
-const events = [
- ['Кыргызстан — Узбекистан','Кыргызстан — Өзбекстан',1,'05-20','19:00',600],
- ['Кыргызстан — Оман','Кыргызстан — Оман',1,'05-27','19:00',500],
- ['Вечер музыки','Музыка кечеси',2,'05-30','20:00',900],
- ['Этно Фест','Этно Фест',3,'06-07','12:00',700],
- ['Түн Open Air','Түн Open Air',4,'06-14','21:00',800],
- ['Кубок Бишкека','Бишкек кубогу',1,'06-18','18:00',400],
- ['Симфония гор','Тоолор симфониясы',2,'06-25','19:30',850],
- ['Фестиваль огней','Жарык фестивалы',3,'07-02','21:30',450],
- ['Воздушное шоу','Абадагы шоу',4,'07-10','17:00',650]
-]
-const englishNames=['Kyrgyzstan — Uzbekistan','Kyrgyzstan — Oman','Evening of Music','Ethno Fest','Tün Open Air','Bishkek Cup','Symphony of the Mountains','Festival of Lights','Aerial Show']
-// Учебная афиша Ticket.kg. Сохраняем индексы старых заказов.
-events.push(
- ["Щелкунчик","Щелкунчик",5,"12-19","17:00",1000,77],
- ["Маугли","Маугли",5,"12-19","",500,78],
- ["Концерт Юрия Аскарова «Смеяться разрешается»","Юрий Аскаровдун концерти",2,"12-19","19:00",800,79],
- ["Сказка о мире","Дүйнө жөнүндө жомок",5,"12-19","",1000,80],
- ["Жамийла","Жамийла",5,"12-22","13:00",500,81],
- ["Кыз-күйөө","Кыз-күйөө",5,"12-26","18:00",300,82],
- ["Щелкунчик","Щелкунчик",5,"12-30","18:00",1000,83],
- ["Щелкунчик","Щелкунчик",5,"01-05","18:00",1000,84],
- ["Моя безумная свадьба","Менин жинди үйлөнүү тоюм",5,"01-29","19:00",1500,85],
- ["Двое в лифте","Лифтте экөө",5,"02-01","19:30",2200,86]
-)
-englishNames.push(...["The Nutcracker","Mowgli","Yuri Askarov Live","A Tale of the World","Jamilya","Kyz-Kuyoo","The Nutcracker","The Nutcracker","My Crazy Wedding","Two in an Elevator"])
-const venue = i => highlight(i)?.place() ?? (events[i][6] ? "Ticket.kg · "+t("Демо","Демо","Demo") : t("Бишкек Арена","Бишкек Арена","Bishkek Arena"))
-const year = i => events[i][3].startsWith('12-') ? 2026 : 2027
-const nameOf = i => t(events[i][0],events[i][1],englishNames[i])
+const catalog = JSON.parse($('#catalog').textContent)
+const escapeHtml = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+const localized = values => escapeHtml(t(...values))
+const categories = () => Object.fromEntries([[0,t('Все','Баары','All')], ...Object.entries(catalog.categories).map(([id,label])=>[id,localized(label)])])
+// Keep the existing banner routes 19–22 and browser cart identifiers.
+const bannerStart = 19
+const events = []
+const records = new Map()
+const venue = i => highlight(i)?.place() ?? localized(records.get(i).venue)
+const year = i => highlight(i) ? 2026 : records.get(i).date.slice(0,4)
+const nameOf = i => highlight(i) ? t(events[i][0],events[i][1],highlight(i).en) : localized(records.get(i).titles)
 const when = i => {
  if(highlight(i)){
   const {event,until}=highlight(i)
   const days=event[3].slice(3)+(until?'–'+until:'')
   return t(days+' декабря',days+'-декабрь','December '+days)+(event[4]?', '+event[4]:'')
  }
- if(events[i][6]){
-  const [,m,d]=[year(i),...events[i][3].split('-')]
-  const month=new Intl.DateTimeFormat(lang,{day:'numeric',month:'short'}).format(new Date(year(i),m-1,+d))
-  return events[i][4]?month+', '+events[i][4]:month.replace('19','19–20')
- }
- const [,m,d] = ('2027-'+events[i][3]).split('-')
- const month = t(['мая','июня','июля'],['май','июнь','июль'],['May','June','July'])[m-5]
- return Number(d)+(lang==='ky'?'-':' ')+month+', '+events[i][4]
+ const {date,time}=records.get(i)
+ const day=new Intl.DateTimeFormat(lang,{day:'numeric',month:'long'}).format(new Date(date+'T12:00:00'))
+ return time ? day+', '+time : day
 }
 const price = n => {
  const amount = n.toLocaleString('ru-RU') + ' KGZ'
@@ -63,10 +38,10 @@ const buy = () => t('Купить билет','Билет алуу',"Buy a ticke
 const tickets = () => t('Мои билеты','Билеттерим',"My tickets")
 const demo = () => t('Учебный режим • Без оплаты и права входа','Окуу режими • Төлөмсүз, кирүүгө жараксыз',"Demo only • No payment or admission")
 const imageRoot = new URL("images/", document.currentScript.src).href
-const photos = [39876175,16014428,34528823,40506002,1190297,274506,7097457,1387577,32616619]
 const positions = ['56% center','76% center','center 35%','center 65%','center','84% center','30% center','center','center 60%']
 
-const style = i => highlight(i) ? `style="background-image:url(${imageRoot}${highlight(i).file});background-position:center"` : events[i][6] ? `style="background-image:url(${imageRoot}ticket/${events[i][6]}.webp);background-position:center"` : `style="background-image:url(${imageRoot}${photos[i]}.jpg);background-position:${positions[i]}"`
+const posterUrl = i => highlight(i) ? imageRoot+highlight(i).file : records.get(i).poster
+const style = i => `style="background-image:url('${escapeHtml(posterUrl(i))}');background-position:${positions[i]||'center'}"`
 const button = (text,action,cls='red') => `<button class="${cls}" onclick="${action}">${text}</button>`
 function show(html){
  panel.innerHTML=html
@@ -81,7 +56,7 @@ modal.onclick=e=>{if(e.target===modal){
 }}
 let bannerTimer, dragStart
 const hero = $('#slide')
-const bannerStart=events.length
+
 const featured = [
  {
   file:'ticket/hero4.jpg',
@@ -112,9 +87,12 @@ const featured = [
   info:()=>t('Зимняя ярмарка для всей семьи с праздничными огнями и подарками.','Майрамдык жарыктар жана белектер менен үй-бүлөлүк кышкы жарманке.','A winter fair with festive lights and gifts for the whole family.')
  }
 ]
-for(const item of featured){
- events.push(item.event)
- englishNames.push(item.en)
+featured.forEach((item,index)=>{ events[bannerStart+index]=item.event })
+for(const item of catalog.items){
+ const id=item.id<bannerStart ? item.id : item.id+featured.length
+ records.set(id,item)
+ const poster=item.demo_venue && item.poster.match(/ticket\/(\d+)\.webp$/)
+ events[id]=[...item.titles.slice(0,2),item.category,item.date.slice(5),item.time,item.price,poster ? Number(poster[1]) : null]
 }
 const highlight=i=>featured[i-bannerStart]
 let swiped=false
@@ -216,13 +194,12 @@ function reset(){ $('#date').value=searchField.value='';filter(0);searchHints() 
 function renderGrid(){
  const date=$('#date').value, q=$('#query').value.trim().toLowerCase()
  $('.calendar span').textContent=date?date.split('-').reverse().join('.'):t('Выбрать дату','Күндү тандоо',"Select date")
- $('nav').innerHTML=categories().map((c,i)=>button(c,'filter('+i+')',i===category?'on':'')).join('')+
+ $('nav').innerHTML=Object.entries(categories()).map(([i,c])=>button(c,'filter('+i+')',Number(i)===category?'on':'')).join('')+
  (date||q?button(t('Сбросить','Тазалоо',"Reset")+' ×','reset()',''):'')
- const ids=events.slice(0,bannerStart).map((e,i)=>i).sort((a,b)=>Number(!!events[b][6])-Number(!!events[a][6])).filter(i=>{
-  const e=events[i]
-  return (!category||e[2]===category)&&(!date||year(i)+'-'+e[3]===date)&&[e[0],e[1],englishNames[i]].some(s=>s.toLowerCase().includes(q))
+ const ids=Array.from(records.keys()).filter(i=>{
+  const e=records.get(i)
+  return (!category||e.category===category)&&(!date||e.date===date)&&e.titles.some(title=>title.toLowerCase().includes(q))
  })
-
  $('#grid').innerHTML=ids.map(i=>`<button class="card" onclick="detail(${i})">
  <span class="photo" ${style(i)}></span>
  <strong title="${nameOf(i)}">${nameOf(i)}</strong><b class="card-price">${price(events[i][5])}</b><time>${when(i)}</time></button>`).join('')||t('Ничего не найдено','Эч нерсе табылган жок',"No events found")
@@ -297,7 +274,7 @@ function seats(s=sector){
  <button class="red" onclick="addSeats()" ${selected.length?'':'disabled'}>${t('В корзину','Себетке','Add to cart')} →</button>`)
 }
 function logout(){profile=null;save('profile',null);modal.close();render()}
-let cart=read('cart') || []
+let cart=(read('cart') || []).filter(x=>events[x.event])
 const cartTitle=()=>t('Корзина','Себет','Cart')
 function updateCart(){
  const badge=$('#cart span')
@@ -382,7 +359,7 @@ function confirmOrder(){
 }
 const homeLabel=()=>t('Афиша','Афиша','Events')
 const choose=()=>t('Выбрать места','Орун тандоо','Select seats')
-const mine=()=>orders.filter(o=>o.owner===profile)
+const mine=()=>orders.filter(o=>events[o.event] && o.owner===profile)
 function detail(i){ location.hash='event/'+i }
 function home(){
  modal.close()
@@ -402,8 +379,7 @@ function browseEvents(n){
  home()
 }
 function zoomArt(i){
- const src=highlight(i)?.file || (events[i][6]?'ticket/'+events[i][6]+'.webp':photos[i]+'.jpg')
- show(`<h2 id="title">${nameOf(i)}</h2><img class="full-art" src="${imageRoot+src}" alt="${nameOf(i)}">`)
+ show(`<h2 id="title">${nameOf(i)}</h2><img class="full-art" src="${escapeHtml(posterUrl(i))}" alt="${nameOf(i)}">`)
 }
 async function shareEvent(){
  const url=location.href
@@ -424,14 +400,14 @@ function eventView(i,description){
  const part=key=>date.toLocaleDateString(lang,{[key]:'long'})
  const until=special?.until || ([78,80].includes(poster)?20:null)
  const place=eventPlace(i)
- const address=poster===79?t('ул. Абдумомунова, 197','Абдумомунов көчөсү, 197','197 Abdumomunov St'):poster===80?t('ул. Туголбай Ата, 51а, к2','Туголбай Ата көчөсү, 51а, к2','51a Tugolbay Ata St, bldg 2'):i===22?'':t('Бишкек','Бишкек','Bishkek')
+ const address=escapeHtml(records.get(i)?.address || "") || (poster===79?t('ул. Абдумомунова, 197','Абдумомунов көчөсү, 197','197 Abdumomunov St'):poster===80?t('ул. Туголбай Ата, 51а, к2','Туголбай Ата көчөсү, 51а, к2','51a Tugolbay Ata St, bldg 2'):i===22?'':t('Бишкек','Бишкек','Bishkek'))
  const query=encodeURIComponent(place+', '+address+', Kyrgyzstan')
  const free=4*(32-blockedSeats.length)-new Set(orders.filter(o=>o.event===i).flatMap(o=>o.places)).size
  const icon=path=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>`
  const pin=icon('M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0a3 3 0 1 1 6 0')
  const clock=icon('M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 6v6l4 2')
  const ticket=icon('M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2')
- const info=poster===79?t('Юрий Аскаров представляет программу «Смеяться разрешается». В коротких сценках о семье, друзьях и случайных встречах главным становится жест, пауза или едва заметная перемена интонации.','Юрий Аскаров «Смеяться разрешается» программасында үй-бүлө жана достор тууралуу күлкүлүү окуяларды көрсөтөт.','Yuri Askarov brings everyday encounters to life through gestures, pauses and comic timing.'):special?.info() || description[cat]
+ const info=(special ? special.info() : localized(records.get(i).description)) || (poster===79?t('Юрий Аскаров представляет программу «Смеяться разрешается». В коротких сценках о семье, друзьях и случайных встречах главным становится жест, пауза или едва заметная перемена интонации.','Юрий Аскаров «Смеяться разрешается» программасында үй-бүлө жана достор тууралуу күлкүлүү окуяларды көрсөтөт.','Yuri Askarov brings everyday encounters to life through gestures, pauses and comic timing.'):description[cat] || '')
  return `<div class="crumbs"><button onclick="home()">${t('Главная','Башкы бет','Home')}</button> › <button onclick="browseEvents(0)">${homeLabel()}</button> › <button onclick="browseEvents(${cat})">${categories()[cat]}</button> › <strong>${nameOf(i)}</strong></div>
  <div class="event-intro">
  <button class="cover ${special?'landscape':''}" ${style(i)} onclick="zoomArt(${i})" aria-label="${t('Увеличить афишу','Афишаны чоңойтуу','Zoom poster')}"><span>${icon('M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0M16 16l6 6M7 10h6m-3-3v6')}</span></button>

@@ -1,0 +1,388 @@
+[
+  {
+    "model": "events.category",
+    "pk": 1,
+    "fields": {
+      "title": "Футбол",
+      "title_ky": "Футбол",
+      "title_en": "Football"
+    }
+  },
+  {
+    "model": "events.category",
+    "pk": 2,
+    "fields": {
+      "title": "Концерты",
+      "title_ky": "Концерттер",
+      "title_en": "Concerts"
+    }
+  },
+  {
+    "model": "events.category",
+    "pk": 3,
+    "fields": {
+      "title": "Фестивали",
+      "title_ky": "Фестивалдар",
+      "title_en": "Festivals"
+    }
+  },
+  {
+    "model": "events.category",
+    "pk": 4,
+    "fields": {
+      "title": "Шоу",
+      "title_ky": "Шоу",
+      "title_en": "Shows"
+    }
+  },
+  {
+    "model": "events.category",
+    "pk": 5,
+    "fields": {
+      "title": "Театр",
+      "title_ky": "Театр",
+      "title_en": "Theatre"
+    }
+  },
+  {
+    "model": "events.venue",
+    "pk": 1,
+    "fields": {
+      "title": "Бишкек Арена",
+      "title_ky": "Бишкек Арена",
+      "title_en": "Bishkek Arena"
+    }
+  },
+  {
+    "model": "events.venue",
+    "pk": 2,
+    "fields": {
+      "title": "Ticket.kg · Демо",
+      "title_ky": "Ticket.kg · Демо",
+      "title_en": "Ticket.kg · Demo"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 1,
+    "fields": {
+      "title": "Кыргызстан — Узбекистан",
+      "title_ky": "Кыргызстан — Өзбекстан",
+      "title_en": "Kyrgyzstan — Uzbekistan",
+      "category": 1,
+      "venue": 1,
+      "date": "2027-05-20",
+      "time": "19:00",
+      "price": 600,
+      "static_poster": "images/39876175.jpg",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 2,
+    "fields": {
+      "title": "Кыргызстан — Оман",
+      "title_ky": "Кыргызстан — Оман",
+      "title_en": "Kyrgyzstan — Oman",
+      "category": 1,
+      "venue": 1,
+      "date": "2027-05-27",
+      "time": "19:00",
+      "price": 500,
+      "static_poster": "images/16014428.jpg",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 3,
+    "fields": {
+      "title": "Вечер музыки",
+      "title_ky": "Музыка кечеси",
+      "title_en": "Evening of Music",
+      "category": 2,
+      "venue": 1,
+      "date": "2027-05-30",
+      "time": "20:00",
+      "price": 900,
+      "static_poster": "images/34528823.jpg",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 4,
+    "fields": {
+      "title": "Этно Фест",
+      "title_ky": "Этно Фест",
+      "title_en": "Ethno Fest",
+      "category": 3,
+      "venue": 1,
+      "date": "2027-06-07",
+      "time": "12:00",
+      "price": 700,
+      "static_poster": "images/40506002.jpg",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 5,
+    "fields": {
+      "title": "Түн Open Air",
+      "title_ky": "Түн Open Air",
+      "title_en": "Tün Open Air",
+      "category": 4,
+      "venue": 1,
+      "date": "2027-06-14",
+      "time": "21:00",
+      "price": 800,
+      "static_poster": "images/1190297.jpg",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 6,
+    "fields": {
+      "title": "Кубок Бишкека",
+      "title_ky": "Бишкек кубогу",
+      "title_en": "Bishkek Cup",
+      "category": 1,
+      "venue": 1,
+      "date": "2027-06-18",
+      "time": "18:00",
+      "price": 400,
+      "static_poster": "images/274506.jpg",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 7,
+    "fields": {
+      "title": "Симфония гор",
+      "title_ky": "Тоолор симфониясы",
+      "title_en": "Symphony of the Mountains",
+      "category": 2,
+      "venue": 1,
+      "date": "2027-06-25",
+      "time": "19:30",
+      "price": 850,
+      "static_poster": "images/7097457.jpg",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 8,
+    "fields": {
+      "title": "Фестиваль огней",
+      "title_ky": "Жарык фестивалы",
+      "title_en": "Festival of Lights",
+      "category": 3,
+      "venue": 1,
+      "date": "2027-07-02",
+      "time": "21:30",
+      "price": 450,
+      "static_poster": "images/1387577.jpg",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 9,
+    "fields": {
+      "title": "Воздушное шоу",
+      "title_ky": "Абадагы шоу",
+      "title_en": "Aerial Show",
+      "category": 4,
+      "venue": 1,
+      "date": "2027-07-10",
+      "time": "17:00",
+      "price": 650,
+      "static_poster": "images/32616619.jpg",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 10,
+    "fields": {
+      "title": "Щелкунчик",
+      "title_ky": "Щелкунчик",
+      "title_en": "The Nutcracker",
+      "category": 5,
+      "venue": 2,
+      "date": "2026-12-19",
+      "time": "17:00",
+      "price": 1000,
+      "static_poster": "images/ticket/77.webp",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 11,
+    "fields": {
+      "title": "Маугли",
+      "title_ky": "Маугли",
+      "title_en": "Mowgli",
+      "category": 5,
+      "venue": 2,
+      "date": "2026-12-19",
+      "time": null,
+      "price": 500,
+      "static_poster": "images/ticket/78.webp",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 12,
+    "fields": {
+      "title": "Концерт Юрия Аскарова «Смеяться разрешается»",
+      "title_ky": "Юрий Аскаровдун концерти",
+      "title_en": "Yuri Askarov Live",
+      "category": 2,
+      "venue": 2,
+      "date": "2026-12-19",
+      "time": "19:00",
+      "price": 800,
+      "static_poster": "images/ticket/79.webp",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 13,
+    "fields": {
+      "title": "Сказка о мире",
+      "title_ky": "Дүйнө жөнүндө жомок",
+      "title_en": "A Tale of the World",
+      "category": 5,
+      "venue": 2,
+      "date": "2026-12-19",
+      "time": null,
+      "price": 1000,
+      "static_poster": "images/ticket/80.webp",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 14,
+    "fields": {
+      "title": "Жамийла",
+      "title_ky": "Жамийла",
+      "title_en": "Jamilya",
+      "category": 5,
+      "venue": 2,
+      "date": "2026-12-22",
+      "time": "13:00",
+      "price": 500,
+      "static_poster": "images/ticket/81.webp",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 15,
+    "fields": {
+      "title": "Кыз-күйөө",
+      "title_ky": "Кыз-күйөө",
+      "title_en": "Kyz-Kuyoo",
+      "category": 5,
+      "venue": 2,
+      "date": "2026-12-26",
+      "time": "18:00",
+      "price": 300,
+      "static_poster": "images/ticket/82.webp",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 16,
+    "fields": {
+      "title": "Щелкунчик",
+      "title_ky": "Щелкунчик",
+      "title_en": "The Nutcracker",
+      "category": 5,
+      "venue": 2,
+      "date": "2026-12-30",
+      "time": "18:00",
+      "price": 1000,
+      "static_poster": "images/ticket/83.webp",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 17,
+    "fields": {
+      "title": "Щелкунчик",
+      "title_ky": "Щелкунчик",
+      "title_en": "The Nutcracker",
+      "category": 5,
+      "venue": 2,
+      "date": "2027-01-05",
+      "time": "18:00",
+      "price": 1000,
+      "static_poster": "images/ticket/84.webp",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 18,
+    "fields": {
+      "title": "Моя безумная свадьба",
+      "title_ky": "Менин жинди үйлөнүү тоюм",
+      "title_en": "My Crazy Wedding",
+      "category": 5,
+      "venue": 2,
+      "date": "2027-01-29",
+      "time": "19:00",
+      "price": 1500,
+      "static_poster": "images/ticket/85.webp",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 19,
+    "fields": {
+      "title": "Двое в лифте",
+      "title_ky": "Лифтте экөө",
+      "title_en": "Two in an Elevator",
+      "category": 5,
+      "venue": 2,
+      "date": "2027-02-01",
+      "time": "19:30",
+      "price": 2200,
+      "static_poster": "images/ticket/86.webp",
+      "published": true,
+      "updated": "2026-12-18T00:00:00Z"
+    }
+  }
+]
